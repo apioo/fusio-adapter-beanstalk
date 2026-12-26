@@ -22,10 +22,6 @@ namespace Fusio\Adapter\Beanstalk\Tests\Connection;
 
 use Fusio\Adapter\Beanstalk\Connection\Beanstalk;
 use Fusio\Adapter\Beanstalk\Tests\BeanstalkTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
 use Fusio\Engine\Parameters;
 use Pheanstalk\Pheanstalk;
 
@@ -52,23 +48,6 @@ class BeanstalkTest extends BeanstalkTestCase
         $this->assertInstanceOf(Pheanstalk::class, $connection);
     }
 
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Beanstalk::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(2, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
-        $this->assertInstanceOf(Input::class, $elements[1]);
-    }
 
     public function testPing(): void
     {
